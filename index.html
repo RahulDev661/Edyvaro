@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="#" class="brand"></a>
+
+        <ul class="navlinks" id="nav-links">
+        <li><a href="#aboutus" class="aboutus">About US</a></li>
+        <li><a href="#features" class="features">Features</a></li>
+        <li><a href="#prices" class="prices">Prices</a></li>
+        </ul>
+     <input type="text" id="search-input" placeholder="Search role or company...">
+    </nav>
+    
+    <main>
+        <div class="hero">
+            <h1>Start Your Career</h1>
+            <p>Explore verified internship opportunities tailored for you.</p>
+        </div>
+
+        <!-- Cloned cards will appear inside this grid -->
+        <div id="internship-grid" class="card-grid"></div>
+
+        <!-- Single card template (hidden until JS clones it) -->
+       
+<template id="card-template">
+    <div class="card">
+
+        <div>
+            <div class="card-header">
+                <h3 class="role"></h3>
+                <span class="badge location"></span>
+            </div>
+
+            <p class="domain"></p>
+
+            <ul class="details">
+                <li>
+                    <strong>Mode:</strong>
+                    <span class="mode"></span>
+                </li>
+
+                <li>
+                    <strong>Openings:</strong>
+                    <span class="openings"></span>
+                </li>
+            </ul>
+
+            <div class="skills-container"></div>
+        </div>
+
+        <button class="apply-btn">Apply Now</button>
+
+    </div>
+</template>
+
+    </main>
+    
+    <footer>
+         <p>&copy; 2026 MyApp. By devXrahul</p>
+    </footer>
+    <script src="./js/app.js"></script>
+</body>
+</html>

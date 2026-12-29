@@ -97,7 +97,7 @@ let allInternships = [];
     grid.innerHTML = "<p>Loading internships...</p>";
 
     try {
-        const response = await fetch("http://localhost:3000/internships?limit=50");
+        const response = await fetch("https://edyvaro.onrender.com/internships?limit=50");
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         const result = await response.json();

@@ -1,5 +1,3 @@
-
-
 import express from "express";
 import cors from "cors";       
 import { randomUUID } from "node:crypto";
@@ -8,9 +6,11 @@ import db from "./db.js";
 
 const app = express();
 
-app.use(cors({ origin: [ "https://rahuldev-nu.vercel.app",
+app.use(cors({ origin: [
+  "https://rahuldev-nu.vercel.app",
   "https://edyvaro.vercel.app",
-  "http://localhost:3000",] }));
+  "http://localhost:3000",
+] }));
 app.use(express.json());
 
 const toJob = (row) => ({ ...row, skills: JSON.parse(row.skills) });
@@ -97,4 +97,5 @@ app.use((err, req, res, next) => {
   fail(res, code, code === 500 ? "Server error" : "Invalid request body");
 });
 
-app.listen(3000, () => console.log("Running on http://localhost:3000"));
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Running on port ${PORT}`));

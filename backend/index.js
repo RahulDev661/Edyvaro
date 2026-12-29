@@ -7,8 +7,8 @@ import db from "./db.js";
 const app = express();
 
 app.use(cors({ origin: [
-  "https://edyvaro-frontend.vercel.app/",
-  "http://localhost:3000"
+  "https://edyvaro-frontend.vercel.app",
+  "http://localhost:3000",
 ] }));
 app.use(express.json());
 

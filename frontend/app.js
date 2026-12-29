@@ -14,55 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Internship data
-    const allInternships = [
-        {
-            id: "INT-101",
-            title: "Frontend Intern",
-            domain: "Full Stack Development",
-            mode: "Remote",
-            location: "India",
-            skills: ["HTML", "CSS", "JavaScript"],
-            openings: 3
-        },
-        {
-            id: "INT-102",
-            title: "API Engineering Intern",
-            domain: "Full Stack Development",
-            mode: "Hybrid",
-            location: "Pune",
-            skills: ["Node.js", "SQL", "Testing"],
-            openings: 2
-        },
-        {
-            id: "INT-103",
-            title: "UI/UX Intern",
-            domain: "UI/UX",
-            mode: "Remote",
-            location: "India",
-            skills: ["Figma", "Research", "Accessibility"],
-            openings: 1
-        },
-        {
-            id: "INT-104",
-            title: "Data Analyst Intern",
-            domain: "Data Analytics",
-            mode: "On-site",
-            location: "Bengaluru",
-            skills: ["Excel", "SQL", "Data Visualisation"],
-            openings: 2
-        },
-        {
-            id: "INT-105",
-            title: "Security Operations Intern",
-            domain: "Cyber Security",
-            mode: "Remote",
-            location: "India",
-            skills: ["Linux", "Logs", "Networking"],
-            openings: 1
-        }
-    ];
-
-    console.log("Internship data loaded:", allInternships);
+let allInternships = [];
 
     // Render cards
     function renderCards(data) {
@@ -141,7 +93,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-    // Initial rendering
-    renderCards(allInternships);
+    async function loadData() {
+    grid.innerHTML = "<p>Loading internships...</p>";
+
+    try {
+        const response = await fetch("http://localhost:3000/internships?limit=50");
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        const result = await response.json();
+        allInternships = result.data;
+        searchInput.dispatchEvent(new Event("input")); // shows cards, respecting the search box
+    } catch (error) {
+        console.error(error);
+        grid.innerHTML = "<p>Could not load internships. <button id='retry-btn'>Try again</button></p>";
+        document.getElementById("retry-btn").addEventListener("click", loadData);
+    }
+}
+
+loadData();
 
 });

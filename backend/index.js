@@ -1,0 +1,98 @@
+
+
+import express from "express";
+import cors from "cors";       
+import { randomUUID } from "node:crypto";
+import db from "./db.js";
+
+
+const app = express();
+
+app.use(cors({ origin: ["http://localhost:5500", "http://127.0.0.1:5500"] }));
+app.use(express.json());
+
+const toJob = (row) => ({ ...row, skills: JSON.parse(row.skills) });
+const find = (id) => db.prepare("SELECT * FROM internships WHERE id = ?").get(id);
+const fail = (res, code, message) =>
+  res.status(code).json({ status: "error", message });
+const isText = (v) => typeof v === "string" && v.trim() !== "";
+
+function validate(body = {}) {
+  for (const key of ["title", "domain", "location"]) {
+    if (!isText(body[key])) return `${key} is required`;
+  }
+  if (!["Remote", "Hybrid", "On-site"].includes(body.mode))
+    return "mode must be Remote, Hybrid or On-site";
+  if (!Array.isArray(body.skills) || !body.skills.length || !body.skills.every(isText))
+    return "skills must be a non-empty list of text";
+  if (!Number.isInteger(body.openings) || body.openings < 0)
+    return "openings must be a whole number, 0 or more";
+  return null;
+}
+
+// Pick only the allowed fields
+const clean = (b) => ({
+  title: b.title.trim(), domain: b.domain.trim(), mode: b.mode,
+  location: b.location.trim(), skills: JSON.stringify(b.skills),
+  openings: b.openings,
+});
+
+app.get("/internships", (req, res) => {
+  const page = Number(req.query.page ?? 1);
+  const limit = Number(req.query.limit ?? 10);
+  if (!Number.isSafeInteger(page) || page < 1 ||
+      !Number.isInteger(limit) || limit < 1 || limit > 50)
+    return fail(res, 400, "page must be 1 or more, limit must be 1 to 50");
+
+  const total = db.prepare("SELECT COUNT(*) AS n FROM internships").get().n;
+  const rows = db.prepare("SELECT * FROM internships ORDER BY id LIMIT ? OFFSET ?")
+    .all(limit, (page - 1) * limit);
+  res.json({
+    status: "success",
+    data: rows.map(toJob),
+    pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
+  });
+});
+
+app.get("/internships/:id", (req, res) => {
+  const row = find(req.params.id);
+  if (!row) return fail(res, 404, "Internship not found");
+  res.json({ status: "success", data: toJob(row) });
+});
+
+app.post("/internships", (req, res) => {
+  const error = validate(req.body);
+  if (error) return fail(res, 400, error);
+  const id = `INT-${randomUUID()}`;
+  db.prepare(`INSERT INTO internships
+    VALUES (@id, @title, @domain, @mode, @location, @skills, @openings)`)
+    .run({ id, ...clean(req.body) });
+  res.status(201).json({ status: "success", data: toJob(find(id)) });
+});
+
+app.put("/internships/:id", (req, res) => {
+  const { id } = req.params;
+  if (!find(id)) return fail(res, 404, "Internship not found");
+  const error = validate(req.body);
+  if (error) return fail(res, 400, error);
+  db.prepare(`UPDATE internships SET title=@title, domain=@domain, mode=@mode,
+    location=@location, skills=@skills, openings=@openings WHERE id=@id`)
+    .run({ id, ...clean(req.body) });
+  res.json({ status: "success", data: toJob(find(id)) });
+});
+
+app.delete("/internships/:id", (req, res) => {
+  const info = db.prepare("DELETE FROM internships WHERE id = ?").run(req.params.id);
+  if (!info.changes) return fail(res, 404, "Internship not found");
+  res.json({ status: "success", data: { id: req.params.id } });
+});
+
+app.use((req, res) => fail(res, 404, "Route not found"));
+
+app.use((err, req, res, next) => {
+  const code = err.status || 500;
+  if (code === 500) console.error(err.message);
+  fail(res, code, code === 500 ? "Server error" : "Invalid request body");
+});
+
+app.listen(3000, () => console.log("Running on http://localhost:3000"));

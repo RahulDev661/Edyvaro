@@ -8,7 +8,9 @@ import db from "./db.js";
 
 const app = express();
 
-app.use(cors({ origin: ["https://edyvro.vercel.app"] }));
+app.use(cors({ origin: [ "https://rahuldev-nu.vercel.app",
+  "https://edyvaro.vercel.app",
+  "http://localhost:3000",] }));
 app.use(express.json());
 
 const toJob = (row) => ({ ...row, skills: JSON.parse(row.skills) });

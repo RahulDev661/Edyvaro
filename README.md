@@ -18,3 +18,7 @@ Connected the frontend to the API with fetch, using CORS.
 
 - URL: https://github.com/RahulDev661/Edyvaro
 - Two-minute walkthrough: https://edyvaro.vercel.app
+
+
+Backend-https://edyvaro.onrender.com/
+frontend - https://edyvaro-frontend.vercel.app/

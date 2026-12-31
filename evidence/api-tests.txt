@@ -1,0 +1,12 @@
+Run: 2026-12-31T19:40:09.837Z
+FAIL | Health | expected 200, got 404
+PASS | List | expected 200, got 200
+PASS | Bad page | expected 400, got 400
+PASS | Unknown record | expected 404, got 404
+FAIL | Create without key | expected 401, got 400
+PASS | Valid application | expected 201, got 201
+PASS | Duplicate | expected 409, got 409
+PASS | Bad email | expected 400, got 400
+PASS | Bad link | expected 400, got 400
+PASS | Unknown internship | expected 404, got 404
+PASS | Rate limit | expected 429, got 429

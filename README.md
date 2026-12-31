@@ -29,3 +29,10 @@ ________________________________________________
 
 Frontend Started but was not functing due to backeend serviceas are blocked by chrome cors, 
 For its Solution: Deployed the backend on render then it started
+
+
+Loading/Failure: Implemented loading, empty, success, and error states with retry button on internship list fetch.
+
+Validation: Same rules validated on client for instant feedback and re-validated on server as source of truth, with field-wise error messages and duplicate checks in DB.
+
+Security: Helmet for secure headers, express-rate-limit for API/auth endpoints, 10kb JSON limit, and all SQLite queries parameterized with ? placeholders.

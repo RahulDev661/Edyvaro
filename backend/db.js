@@ -12,10 +12,7 @@ db.exec(`
     location TEXT NOT NULL,
     skills TEXT NOT NULL,
     openings INTEGER NOT NULL CHECK (openings >= 0)
-  )
-`);
-
-db.exec(`
+  );
   CREATE TABLE IF NOT EXISTS applications (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     internship_id TEXT NOT NULL REFERENCES internships(id) ON DELETE CASCADE,

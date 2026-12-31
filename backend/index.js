@@ -113,6 +113,31 @@ app.delete("/internships/:id", (req, res) => {
   res.json({ status: "success", data: { id: req.params.id } });
 });
 
+app.post("/applications", applyLimit, (req, res) => {
+  const { internshipId, name, email, portfolio = "" } = req.body ?? {};
+
+  if (!isText(name) || name.trim().length > 80)
+    return fail(res, 400, "Enter your name (up to 80 characters)");
+  if (!isText(email) || email.length > 120 || !/^\S+@\S+\.\S+$/.test(email.trim()))
+    return fail(res, 400, "Enter a valid email");
+  if (typeof portfolio !== "string" || portfolio.length > 200 ||
+      (portfolio && !isWebLink(portfolio)))
+    return fail(res, 400, "Portfolio must be an http or https link");
+  if (!isText(internshipId) || !find(internshipId))
+    return fail(res, 404, "Internship not found");
+
+  try {
+    const info = db.prepare(`INSERT INTO applications
+      (internship_id, name, email, portfolio) VALUES (?, ?, ?, ?)`)
+      .run(internshipId, name.trim(), email.trim().toLowerCase(), portfolio);
+    res.status(201).json({ status: "success", data: { id: info.lastInsertRowid } });
+  } catch (error) {
+    if (error.code === "SQLITE_CONSTRAINT_UNIQUE")
+      return fail(res, 409, "You have already applied for this internship");
+    throw error;
+  }
+});
+
 app.use((req, res) => fail(res, 404, "Route not found"));
 
 app.use((err, req, res, next) => {

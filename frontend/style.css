@@ -196,3 +196,111 @@ footer {
   font-size: 0.9rem;
   margin-top: 3rem;
 }
+/* Modal Dialog Container */
+#apply-dialog {
+  width: min(92vw, 440px);
+  padding: 24px;
+  border: none;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #1e293b;
+  font-family: system-ui, -apple-system, sans-serif;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 
+              0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+/* Darkened Backdrop when open via .showModal() */
+#apply-dialog::backdrop {
+  background-color: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+/* Form Layout */
+#apply-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#apply-title {
+  margin: 0 0 4px 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* Reset paragraph spacing inside form */
+#apply-form p {
+  margin: 0;
+}
+
+/* Labels & Inputs */
+#apply-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+#apply-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #0f172a;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#apply-form input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Status / Feedback Message */
+#apply-message {
+  font-size: 0.875rem;
+  font-weight: 500;
+  min-height: 1.25em;
+  color: #dc2626; /* Default to error red; override via JS class for success */
+}
+
+#apply-message.success {
+  color: #16a34a;
+}
+
+/* Buttons */
+#apply-form button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+}
+
+#apply-form button[type="submit"] {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  margin-top: 4px;
+}
+
+#apply-form button[type="submit"]:hover {
+  background-color: #1d4ed8;
+}
+
+#apply-close {
+  background-color: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+#apply-close:hover {
+  background-color: #e2e8f0;
+  color: #0f172a;
+}

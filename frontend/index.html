@@ -7,6 +7,17 @@
     <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+    <dialog id="apply-dialog" aria-labelledby="apply-title">
+  <form id="apply-form">
+    <h2 id="apply-title">Apply</h2>
+    <p><label>Name <input name="name" required maxlength="80"></label></p>
+    <p><label>Email <input name="email" type="email" required maxlength="120"></label></p>
+    <p><label>Portfolio link (optional) <input name="portfolio" type="url" maxlength="200"></label></p>
+    <p id="apply-message" role="status"></p>
+    <button type="submit">Submit</button>
+    <button type="button" id="apply-close">Close</button>
+  </form>
+</dialog>
     <nav>
         <a href="#" class="brand"></a>
 

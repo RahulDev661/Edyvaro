@@ -22,3 +22,10 @@ Connected the frontend to the API with fetch, using CORS.
 
 Backend-https://edyvaro.onrender.com/
 frontend - https://edyvaro-frontend.vercel.app/
+
+
+Problems
+________________________________________________
+
+Frontend Started but was not functing due to backeend serviceas are blocked by chrome cors, 
+For its Solution: Deployed the backend on render then it started

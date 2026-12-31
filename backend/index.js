@@ -1,10 +1,14 @@
 import express from "express";
 import cors from "cors";       
 import { randomUUID } from "node:crypto";
+import helmet from "helmet";
+import { rateLimit } from "express-rate-limit";
 import db from "./db.js";
 
 
+
 const app = express();
+app.use(helmet());
 
 app.use(cors({ origin: [
   "https://edyvaro-frontend.vercel.app",
@@ -12,12 +16,32 @@ app.use(cors({ origin: [
   "http://127.0.0.1:5500"
 ] }));
 app.use(express.json());
+app.use(express.json({ limit: "10kb" }));
+
 
 const toJob = (row) => ({ ...row, skills: JSON.parse(row.skills) });
 const find = (id) => db.prepare("SELECT * FROM internships WHERE id = ?").get(id);
 const fail = (res, code, message) =>
   res.status(code).json({ status: "error", message });
 const isText = (v) => typeof v === "string" && v.trim() !== "";
+const isWebLink = (v) => {
+  try { return ["http:", "https:"].includes(new URL(v).protocol); }
+  catch { return false; }
+};
+
+const requireAdmin = (req, res, next) => {
+  const key = process.env.ADMIN_KEY;
+  if (!key || req.get("x-admin-key") !== key)
+    return fail(res, 401, "Not authorised");
+  next();
+};
+
+const applyLimit = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  message: { status: "error", message: "Too many attempts. Try again later." },
+});
+
 
 function validate(body = {}) {
   for (const key of ["title", "domain", "location"]) {

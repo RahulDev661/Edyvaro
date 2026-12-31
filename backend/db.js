@@ -15,6 +15,18 @@ db.exec(`
   )
 `);
 
+db.exec(`
+  CREATE TABLE IF NOT EXISTS applications (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    internship_id TEXT NOT NULL REFERENCES internships(id) ON DELETE CASCADE,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    portfolio TEXT,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (internship_id, email)
+  )
+`);
+
 // Seed only when the table is empty
 if (db.prepare("SELECT COUNT(*) AS n FROM internships").get().n === 0) {
   const { internships } = JSON.parse(readFileSync("./internships.json", "utf8"));

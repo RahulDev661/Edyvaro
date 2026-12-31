@@ -1,3 +1,5 @@
+Demo Video Has been added to it as u can veiw 
+
 # Internship board upto Assignmnet 3
 
 Frontend: HTML, CSS, JavaScript
@@ -17,7 +19,7 @@ Connected the frontend to the API with fetch, using CORS.
 ## Live demo
 
 - URL: https://github.com/RahulDev661/Edyvaro
-- Two-minute walkthrough: https://edyvaro.vercel.app
+- Two-minute walkthrough: https://edyvaro-frontend.vercel.app/
 
 
 Backend-https://edyvaro.onrender.com/

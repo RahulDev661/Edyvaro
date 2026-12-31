@@ -8,7 +8,27 @@ import db from "./db.js";
 
 
 const app = express();
+
 app.use(helmet());
+
+app.use((req, res, next) => {
+  const start = Date.now();
+  res.on("finish", () => {
+    const path = req.originalUrl.split("?")[0];
+    console.log(`${new Date().toISOString()} ${req.method} ${path} ${res.statusCode} ${Date.now() - start}ms`);
+  });
+  next();
+});
+
+app.get("/health", (req, res) => {
+  try {
+    db.prepare("SELECT 1 FROM internships LIMIT 1").get();
+    res.json({ status: "success", data: { database: "ok" } });
+  } catch (error) {
+    console.error("Health check failed:", error.message);
+    res.status(503).json({ status: "error", message: "Database unavailable" });
+  }
+});
 
 app.use(cors({ origin: [
   "https://edyvaro-frontend.vercel.app",
